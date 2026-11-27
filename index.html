@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>atelier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>atelier</h1>
+    <div class="tabs" role="tablist" aria-label="メモ">
+      <button type="button" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="true">お題</button>
+      <button type="button" role="tab" id="tab-wishes" aria-controls="panel-wishes" aria-selected="false" tabindex="-1">やりたいこと</button>
+      <button type="button" role="tab" id="tab-accounts" aria-controls="panel-accounts" aria-selected="false" tabindex="-1">アカウント</button>
+      <button type="button" role="tab" id="tab-bookmarks" aria-controls="panel-bookmarks" aria-selected="false" tabindex="-1">ブクマ</button>
+    </div>
+  </header>
+  <main>
+    <section class="tasks" role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts">
+      <div id="prompt-open"></div>
+      <div id="prompt-done"></div>
+      <button type="button" id="show-prompt" class="text-btn" hidden>追加</button>
+      <form id="prompt-form" class="note-row">
+        <span class="note-circle" aria-hidden="true"></span>
+        <textarea class="line note-text" name="text" rows="1" placeholder="お題"></textarea>
+      </form>
+    </section>
+
+    <div class="stack" role="tabpanel" id="panel-wishes" aria-labelledby="tab-wishes" hidden>
+      <section class="tasks">
+        <form id="wish-form" class="note-row">
+          <span class="note-circle" aria-hidden="true"></span>
+          <textarea class="line note-text" name="text" rows="1" placeholder="やりたいこと"></textarea>
+        </form>
+      </section>
+      <section class="tasks" id="wish-board" hidden>
+        <div id="wish-open"></div>
+        <div id="wish-done"></div>
+      </section>
+    </div>
+
+    <section role="tabpanel" id="panel-accounts" aria-labelledby="tab-accounts" hidden>
+      <form id="account-form">
+        <div class="draft">
+          <div id="draft-avatar" class="avatar" aria-hidden="true"></div>
+          <div class="fields">
+            <input name="link" type="text" placeholder="ユーザー名 / URL" autocomplete="off" spellcheck="false">
+            <input name="note" type="text" placeholder="メモ" autocomplete="off">
+          </div>
+        </div>
+        <button type="submit">追加</button>
+      </form>
+      <div id="account-list"></div>
+    </section>
+
+    <section role="tabpanel" id="panel-bookmarks" aria-labelledby="tab-bookmarks" hidden>
+      <form id="bookmark-form">
+        <input name="url" type="text" placeholder="URL" autocomplete="off" spellcheck="false">
+        <button type="submit">追加</button>
+      </form>
+      <div id="bookmark-list"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
